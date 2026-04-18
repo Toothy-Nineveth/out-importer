@@ -1,0 +1,69 @@
+{
+  "name": "foundry-actor-editor",
+  "version": "1.0.0",
+  "description": "Standalone web app for creating and editing Foundry VTT dnd5e Actor JSON. Replicates Plutonium's import UX without requiring Foundry to be running.",
+  "type": "web-application",
+  "target": "browser",
+
+  "stack": {
+    "framework": "react",
+    "language": "typescript",
+    "bundler": "vite",
+    "styling": "tailwindcss",
+    "stateManagement": "zustand",
+    "dataStorage": "indexeddb",
+    "uiComponents": "shadcn-ui",
+    "testing": "vitest"
+  },
+
+  "entryPoints": {
+    "main": "src/main.tsx",
+    "app": "src/App.tsx"
+  },
+
+  "keyContracts": {
+    "actorSchema": "specs/actor-schema.ts",
+    "fiveEtoolsSchema": "specs/5etools-schema.ts",
+    "converterInterface": "specs/converter-interface.ts",
+    "storeInterface": "specs/store-interface.ts"
+  },
+
+  "buildInstructions": "docs/BUILD.md",
+  "architectureDoc": "docs/ARCHITECTURE.md",
+  "imageStrategy": "docs/IMAGE_STRATEGY.md",
+  "edgeCases": "docs/EDGE_CASES.md",
+
+  "criticalConstraints": [
+    "Character state must always conform to FoundryActorJSON shape — see specs/actor-schema.ts",
+    "All converter functions must be pure (no side effects, no network calls, no globals)",
+    "Data fetching happens only in hooks/useDataLoader.ts and is cached in IndexedDB",
+    "The store (src/store/) is the single source of truth — UI never mutates 5etools JSON directly",
+    "Export output must pass validation in src/core/validator.ts before download is triggered",
+    "Image paths in exported JSON must use Foundry-relative or absolute URL forms — never local blob: URLs"
+  ],
+
+  "featureFlags": {
+    "MULTICLASS_SPELLSLOTS": "src/core/spellSlots.ts — implement after single-class works",
+    "PACT_MAGIC": "src/converters/convertClass.ts — warlock branch",
+    "RULES_2024": "src/core/rulesVersion.ts — gated behind UI toggle",
+    "HOMEBREW_UPLOAD": "src/hooks/useHomebrew.ts"
+  },
+
+  "adeHints": {
+    "startWith": ["specs/", "src/core/", "src/converters/", "src/store/"],
+    "buildOrderSuggestion": [
+      "1. Implement types in specs/",
+      "2. Implement converter pure functions in src/converters/",
+      "3. Implement store in src/store/",
+      "4. Implement data loading hooks in src/hooks/",
+      "5. Build UI components bottom-up: FilterPanel → ItemList → PreviewCard → Wizard steps → Layout",
+      "6. Wire export in src/core/exporter.ts",
+      "7. Add tests in tests/"
+    ],
+    "doNotGenerate": [
+      "Any file that imports from 'foundry' or 'game' globals",
+      "Any component that fetches data directly (all fetching goes through hooks)",
+      "Inline style objects wider than 3 properties (use Tailwind classes)"
+    ]
+  }
+}

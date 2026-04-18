@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: "Signika", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(176, 75, 34, 0.18), transparent 40%),
+    linear-gradient(180deg, #1d1813 0%, #0f0b09 100%);
+  color: #f5efe8;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.sheet-panel {
+  @apply rounded-2xl border border-white/10 bg-black/25 shadow-[0_24px_70px_rgba(0,0,0,0.4)] backdrop-blur;
+}
+
+.section-title {
+  @apply text-xs font-semibold uppercase tracking-[0.22em] text-amber-200/80;
+}
+
+.field-label {
+  @apply text-[11px] uppercase tracking-[0.16em] text-stone-400;
+}
+
+.field-input {
+  @apply w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-stone-100 outline-none transition focus:border-amber-400/60 focus:bg-black/30;
+}
+
+.pill-button {
+  @apply rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium transition;
+}
+
+.pill-button-active {
+  @apply border-amber-400/40 bg-amber-500/15 text-amber-100;
+}
+
+.import-row {
+  @apply flex items-center gap-3 border-b border-white/5 px-3 py-2.5 transition hover:bg-white/5;
+}
+
+.prose-card p,
+.prose-card ul,
+.prose-card ol,
+.prose-card table,
+.prose-card blockquote {
+  @apply mb-3;
+}
+
+.prose-card ul,
+.prose-card ol {
+  @apply pl-5;
+}
+
+.prose-card table {
+  @apply w-full border-collapse text-xs;
+}
+
+.prose-card th,
+.prose-card td {
+  @apply border border-white/10 px-2 py-1 text-left;
+}
